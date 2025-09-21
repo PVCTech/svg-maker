@@ -1,0 +1,933 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+        PVC SVG Design
+    </title>
+    <link rel="shortcut icon" type="image/ico" href="icon/favicon.ico"/>
+    <style>
+        .Code_Div 
+        {
+            border:1px solid rgba(0,0,0,0.2);
+            border-radius: 5px;
+            padding:10px;
+            background:rgba(0,0,0,0.1);
+            
+        }
+        @media only screen and (max-width: 600px){.Code_Div {width:95%;height:30vh;}}
+        @media only screen and (min-width: 601px){.Code_Div {float:left;width:45%;height:93vh;}}
+        
+        .FixedCode
+        {
+            border:1px solid rgba(0,0,0,0.2);
+            border-radius: 5px;padding:5px;
+            
+            position:relative;
+            background:white;
+            text-align:left;
+        }
+        @media only screen and (max-width: 600px){.FixedCode {height:70px;}}
+        @media only screen and (min-width: 601px){.FixedCode {height:70px;}}
+        
+        
+        .KetQua 
+        {
+            width:99%;
+            height:100%;    
+            border:1px solid rgba(0,0,0,0.2);
+            margin-top:5px;
+            text-align:left;
+            background:white;
+            overflow:scroll;
+        }
+        
+        
+        .KetQua_Div 
+        {
+            border:1px solid rgba(0,0,0,0.2);
+            border-radius: 5px;
+            padding:10px;
+            background:rgba(0,0,0,0.1);
+        }
+        @media only screen and (max-width: 600px){.KetQua_Div {width:95%;height:55vh;}}
+        @media only screen and (min-width: 601px){.KetQua_Div {float:left;width:45%;height:93vh;margin-left:10px;}}
+        
+        .WriteCode {width:100%;margin-top:5px;font-size:12px;height:100%;}
+        
+    </style>
+</head>
+<body style="font-size:12px;">
+    <div id="Code_Div" class="Code_Div">
+        <center>
+        <table style="width:100%;height:100%;" border="0">
+            <tr style="height:70px;">
+                <td>
+                    <div id="FixedCode" class="FixedCode" style="">
+                        <div id="AutoAction_Div" style="position:absolute;bottom:7px;right:7px;border-radius:7px;background:rgba(0,0,0,0.3);padding:2px;">
+                            <div id="Ok_Button" style="border-radius:5px 0px 0px 5px;background:orange;padding:8px;color:white;float:left;" onclick="Action();">< OK ></div>
+                            <div id="AutoAction_Button" style="border-radius:0px 5px 5px 0px;padding:8px;color:white;float:left;" onclick="AutoAction();">A</div>
+                            <input type="text" value="0" id="AutoAction_Set" style="display:none;">
+                        </div>
+                        
+                        <a href="" id="TaiXuong" ><img src="img/download.svg" width="30px" style="position:fixed;bottom:10px;right:5px;z-index:10;" onclick="TaiXuong('file svg', 'image.svg', '.svg');"></a>
+                        <script>
+                    		function TaiXuong(text, name, type) {
+                    		    var KQ = $('#KetQua').html();
+                    		    if (KQ.length>10)
+                    		    {
+                                    var Text = $('#WriteCode').val();
+                                    var Header = $('#Header').val();
+                                    var W = $('#Width').val();
+                                    var H = $('#Height').val();
+                                    
+                                    Header  =  Header + 'width="' + W + '" height="' + H + '" viewbox="0 0 ' + W + ' '+H + '" >';
+                                    Header = Header + Text + '</svg>';
+                                    
+                                    var a = document.getElementById("TaiXuong");
+                                    var file = new Blob([Header], {type: type});
+                                    a.href = URL.createObjectURL(file);
+                                    a.download = name;
+                    		    }
+                            }
+                            
+                        </script>
+                        <textarea width="100%" rows="2" id="Header" style="display:none;"><?xml version="1.0" encoding="utf-8"?><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  x="0" y="0" </textarea>
+                        
+                        
+                        <!--grid ///////////////////////////////////////////////////////////////
+                        ///////////////////////////////////////////////
+                        -->
+                        
+            <textarea id="Grid100x100" style="display:none;">
+                <path stroke="rgba(0,0,0,0.2)" fill="none" stroke-width="0.3" 
+            	d="M0,1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	
+            	
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	v1 h-100
+            	v1 h100
+            	"/>
+            	
+            	
+            	<path stroke="rgba(0,0,0,0.2)" fill="none" stroke-width="0.4" 
+            	d="M0,5 h100
+            	v10 h-100
+            	v10 h100
+            	v10 h-100
+            	v10 h100
+            	v10 h-100
+            	v10 h100
+            	v10 h-100
+            	v10 h100
+            	v10 h-100
+            	v10 h100
+            	"/>
+            	
+            	
+            	<path stroke="rgba(0,0,0,0.2)" fill="none" stroke-width="0.3" 
+            	d="M2,0 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	
+            	
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	h1 v-100
+            	h1 v100
+            	"/>
+            	
+            	<path stroke="rgba(0,0,0,0.2)" fill="none" stroke-width="0.3" 
+            	d="M5,0 v100
+            	h10 v-100
+            	h10 v100
+            	h10 v-100
+            	h10 v100
+            	h10 v-100
+            	h10 v100
+            	h10 v-100
+            	h10 v100
+            	h10 v-100
+            	h10 v100" />
+            	
+            	<path stroke="rgba(0,0,0,0.5)" stroke-width="0.5"
+            	d="M0,10 h100 v10 h-100 v10 h100 v10 h-100 v10 h100 v10 h-100 v10 h100 v10 h-100 v10 h100" fill="none"/>
+            	
+            	<path stroke="rgba(0,0,0,0.5)" stroke-width="0.5"
+            	d="M10,0 v100 h10 v-100 h10 v100 h10 v-100 h10 v100 h10 v-100 h10 v100 h10 v-100 h10 v100" fill="none"/>
+            	<rect x="0" y="0" width="100%" height="100%" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="0.5" />
+                
+            </textarea>
+            
+            
+            
+            
+            <textarea id="Grid200x200" style="display:none;">
+                <path stroke="rgba(0,0,0,0.3)" fill="none" stroke-width="0.3" 
+            	d="M0,2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	
+            	
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	v2 h-200
+            	v2 h200
+            	"/>
+            	
+            	<path stroke="rgba(0,0,0,0.3)" fill="none" stroke-width="0.3" 
+            	d="M2,0 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	
+            	
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	h2 v-200
+            	h2 v200
+            	"/>
+            	
+            	<path stroke="rgba(0,0,0,0.5)" stroke-width="0.5"
+            	d="M0,20 h200 v20 h-200 v20 h200 v20 h-200 v20 h200 v20 h-200 v20 h200 v20 h-200 v20 h200" fill="none"/>
+            	
+            	<path stroke="rgba(0,0,0,0.5)" stroke-width="0.5"
+            	d="M20,0 v200 h20 v-200 h20 v200 h20 v-200 h20 v200 h20 v-200 h20 v200 h20 v-200 h20 v200" fill="none"/>
+            	<rect x="0" y="0" width="100%" height="100%" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="0.5" />
+            	
+            </textarea>
+                        <input id="Width" type="number" value="100" placeholder="Widt" style="font-size:12px;width:60px;">
+                        <input id="Height" type="number" value="100" placeholder="Heig" style="font-size:12px;right:75px;width:60px;"><br>
+                        <div id="ChangeSize_Div" style="position:absolute;top:5px;left:150px;background:green;border-radius:3px;padding:3px 5px 3px 5px;color:white;" width="40" height="40"
+                        onclick="ChangeSize();">
+                            <font style="font-size:12px;">1</font>
+                        </div>
+                        <script>
+                            function ChangeSize()
+                            {
+                                var txt = $('#ChangeSize_Div').text();
+                                if (txt =="1")
+                                {
+                                    $('#Width').val('200');
+                                    $('#Height').val('200');
+                                    $('#ChangeSize_Div').text('2');
+                                    $('#ChangeSize_Div').css('background','blue');
+                                }
+                                else
+                                {
+                                    $('#Width').val('100');
+                                    $('#Height').val('100');
+                                    $('#ChangeSize_Div').text('1');
+                                    $('#ChangeSize_Div').css('background','green');
+                                }
+                            }
+                        </script>
+                        
+                        <svg x="0" y="0" width="300" height="35" viewbox= "0 0 300 35" style="margin-top:10px;">
+                            <circle cx="18" cy="18" r="15" fill="blue"  stroke="rgba(0,0,0,0.5)" stroke-width="1"  id="AddCircle"/>
+                            <rect x="50" y="0" width="40" height="35" fill="green"  stroke="rgba(0,0,0,0.5)" stroke-width="1"  id="AddRect"/>
+                            <path fill="red" stroke="none" d="M100,35 l20,-35 l15,35z" id="AddTamGiac"/>
+                            <path fill="rgba(0,0,0,0)" stroke="black" stroke-width="2" d="M140,3 l-3,30 c3 -30, 10 -30,32 0 l1,-30"/>
+                            <rect x="137" y="3" width="32" height="30" stroke="none" fill="rgba(0,0,0,0)" onclick="$('#Path_Menu').toggle(200);"/>
+                            <ellipse cx="200" cy="18" rx="17" ry="13" fill="blue"  stroke="rgba(0,0,0,0.5)" stroke-width="1"  id="AddEllipse" transform="rotate(-20 200,18)"/>
+                            
+                        </svg>
+                        
+                        <svg id="Path_Menu" x="0" y="0" width="300" height="35" viewbox= "0 0 300 35" style="display:none;">
+                            <path fill="none"  stroke="blue" stroke-width="3" d="M5,19 L35,19 M19,5 L19,35"/>
+                            <rect x="5" y="0" width="35" height="35" fill="rgba(0,0,0,0)"  stroke="none"  id="AddNewPath"/>
+                            
+                            <text x="45" y="32" fill="Black" stroke="none" stroke-width="0" font-size="42px">A</text>
+                            <rect x="45" y="0" width="30" height="35" fill="rgba(0,0,0,0)"  stroke="none"  id="AddNewA"/>
+                            
+                            <text x="80" y="32" fill="Black" stroke="none" stroke-width="0" font-size="42px">S</text>
+                            <rect x="80" y="0" width="30" height="35" fill="rgba(0,0,0,0)"  stroke="none"  id="AddNewS"/>
+                            
+                            <text x="110" y="32" fill="Black" stroke="none" stroke-width="0" font-size="42px">Q</text>
+                            <rect x="110" y="0" width="30" height="35" fill="rgba(0,0,0,0)"  stroke="none"  id="AddNewQ"/>
+                            
+                            <path fill="rgba(0,0,0,0)" stroke="black" stroke-width="2" d="M150,3 l-3,30 c3 -30, 10 -30,32 0 l1,-30"/>
+                            <rect x="147" y="3" width="32" height="30" stroke="none" fill="rgba(0,0,0,0)" id="AddCuver"/>
+                        </svg>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <textarea id="WriteCode" class="WriteCode" onkeyup="CheckAction();"></textarea>
+                </td>
+            </tr>
+        </table>
+        
+        
+        
+        
+        
+        <script>
+            function CheckAction()
+            {
+                var Auto = $('#AutoAction_Set').val();
+                if (Auto =="1")
+                {
+                    Action();
+                }
+            }
+        </script>
+        </center>
+    </div>
+    
+    <div id="KetQua_Div" class="KetQua_Div" style="position:relative;">
+        <center>
+        <table style="width:100%;height:100%;" border="0">
+            <tr style="height:50px;">
+                <td>   
+                    <div id="MauNen_Div" style="border:1px solid rgba(0,0,0,0.4);border-radius: 5px;height:50px;background:white;">
+                        <style>
+                            .ChonMau_Table
+                            {
+                                width:99%;
+                                height:98%;
+                            }
+                            
+                            .ChonMau_Td
+                            {
+                                width:16%;
+                                border-radius:5px;
+                            }
+                            
+                        </style>
+                        <center>
+                        <table border="0" style="" class="ChonMau_Table">
+                            <tr>
+                                <td class="ChonMau_Td" style="background:red;" onclick="$('#KetQua').css('background','red');">
+                                    
+                                </td>
+                                
+                                <td class="ChonMau_Td" style="background:green;" onclick="$('#KetQua').css('background','green');">
+                                    
+                                </td>
+                                
+                                <td class="ChonMau_Td" style="background:blue;" onclick="$('#KetQua').css('background','blue');">
+                                    
+                                </td>
+                                
+                                <td class="ChonMau_Td" style="background:white;border:1px solid rgba(0,0,0,0.3);" onclick="$('#KetQua').css('background','white');">
+                                    
+                                </td>
+                                
+                                <td class="ChonMau_Td" style="background:black;" onclick="$('#KetQua').css('background','black');">
+                                    
+                                </td>
+                                
+                                <td class="ChonMau_Td" style="background:yellow;" onclick="$('#KetQua').css('background','yellow');">
+                                    
+                                </td>
+                            </tr>
+                        </table>
+                        </center>
+                    </div>
+                    <input type="text" value="0" id="Zoom_Level" style="display:none;">
+                    
+                    <div id="Zoom_Div" style="text-align:center;width:20px;position:fixed;top:45vh;right:5px;background:rgba(0,0,0,0.2);padding:5px;border-radius:3px;color:white;" onclick="ZoomIn();">
+                        <svg id="Zoom_Div" width="14" height="14" viewbox="0 0 14 14" style="fill:rgba(0,0,0,0.2);" >
+                            <path stroke="white" stroke-width="1" fill="none" d="M7,7 v5 M7,7 v-5 M7,7 h5 M7,7 h-5" />
+                        </svg>
+                    </div>
+                    
+                    <div id="Zoom_Div" style="text-align:center;width:20px;position:fixed;top:50vh;right:5px;background:rgba(0,0,0,0.2);padding:5px;border-radius:3px;color:white;" onclick="ZoomOut();">
+                         <svg id="Zoom_Div" width="14" height="14" viewbox="0 0 14 14" style="fill:rgba(0,0,0,0.2);" >
+                            <path stroke="white" stroke-width="1" fill="none" d="M2,7 h10" />
+                        </svg>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div id="KetQua" class="KetQua">
+            
+                    </div>
+                </td>
+            </tr>
+        
+        </center>
+    </div>
+    
+    
+        <script>
+            function ZoomIn()
+            {
+                var W = parseInt($('#Width').val());
+                var H = parseInt($('#Height').val());
+                var ZoomLevel = parseInt($('#Zoom_Level').val());
+                
+                ZoomLevel = ZoomLevel + 1;
+                var Z = 1 + ZoomLevel * 0.25;
+                var TSLXY = ZoomLevel * 0.25 * W/2;
+                
+                $('#KQImg').css('transform','translate(' + TSLXY + 'px,' + TSLXY + 'px) scale(' + Z + ')');
+                $('#Zoom_Level').val(ZoomLevel);
+            }
+            
+            function ZoomOut()
+            {
+                var W = parseInt($('#Width').val());
+                var H = parseInt($('#Height').val());
+                
+                var ZoomLevel = parseInt($('#Zoom_Level').val());
+                if (ZoomLevel > 0)
+                {
+                    ZoomLevel = ZoomLevel - 1;
+                    var Z = 1 + ZoomLevel * 0.25;
+                    var TSLXY = ZoomLevel * 0.25 * W/2;
+                    $('#KQImg').css('transform','translate(' + TSLXY + 'px,' + TSLXY + 'px) scale(' + Z + ')');
+                    $('#Zoom_Level').val(ZoomLevel);
+                }
+            }
+            
+            
+            function Action()
+            {
+                var Text = $('#WriteCode').val();
+                var Header = $('#Header').val();
+                var W = $('#Width').val();
+                var H = $('#Height').val();
+                var ZoomLevel = parseInt($('#Zoom_Level').val());
+                
+                Header  =  Header + 'width="' + W + '" height="' + H + '" viewbox="0 0 ' + W + ' '+H + '"  id="KQImg">';
+                var Grid100x100 = $('#Grid100x100').val();
+                var Grid200x200 = $('#Grid200x200').val();
+                if (parseInt(W) >100 || parseInt(H) >100) {Header = Header + Grid200x200;} else {Header = Header + Grid100x100;}
+                $('#KetQua').html(Header + Text + '</svg>');
+                
+                if (ZoomLevel < 1)
+                {
+                    var KQDiv_Width = parseInt($('#KetQua').width());
+                    var Scale0 = KQDiv_Width/W;
+                    Scale0 = Scale0 - Scale0%0.25;
+                    var TSLXY = (Scale0-1) * W/2;
+                    $('#KQImg').css('transform','translate(' + TSLXY + 'px,' + TSLXY + 'px) scale(' + Scale0 + ')');
+                    ZoomLevel = (Scale0 -1)/0.25;
+                    $('#Zoom_Level').val(ZoomLevel);
+                }
+                else
+                {
+                    var Z = 1 + ZoomLevel * 0.25;
+                    var TSLXY = ZoomLevel * 0.25 * W/2;
+                    $('#KQImg').css('transform','translate(' + TSLXY + 'px,' + TSLXY + 'px) scale(' + Z + ')');
+                }
+                
+                $('#Ok_Button').css('background','green');
+                $('#Ok_Button').css('color','black');
+                setTimeout(function(){$('#Ok_Button').css('background','orange');$('#Ok_Button').css('color','white');},100);
+            }
+            
+            function AutoAction()
+            {
+                var Auto = $('#AutoAction_Set').val();
+                if (Auto =="0")
+                {
+                    $('#AutoAction_Set').val('1');
+                    $("#AutoAction_Div").css('border','green 0.2px solid');
+                    $("#AutoAction_Div").css('background','yellow');
+                    $("#AutoAction_Button").css('background','green');
+                    $('#Ok_Button').css('color','yellow');
+                    
+                }
+                else
+                {
+                    $('#AutoAction_Set').val('0');
+                    $("#AutoAction_Div").css('background','rgba(0,0,0,0.3)');
+                    $('#Ok_Button').css('color','white');
+                    $("#AutoAction_Div").css('border','none');
+                    $("#AutoAction_Button").css('background','none');
+                }
+                
+            }
+            
+            $('#AddRect').click(function()
+            {
+                
+                var Text = $('#WriteCode').val();
+                var Add = '<rect x="0" y="0" width="100" height="100" fill="green"  stroke="rgba(0,0,0,0.5)" stroke-width="1"/>';
+                $('#WriteCode').val(Text + Add);
+            });
+            
+            
+            $('#AddCircle').click(function()
+            {
+                var Text = $('#WriteCode').val();
+                var Add = '<circle cx="50" cy="50" r="50" fill="blue" stroke="rgba(0,0,0,0.5)" stroke-width="1"/>';
+                $('#WriteCode').val(Text + Add);
+            });
+            
+            
+            $('#AddEllipse').click(function()
+            {
+                var Text = $('#WriteCode').val();
+                var Add = '<ellipse cx="50" cy="50" rx="45" ry="37" fill="blue"  stroke="red" stroke-width="1" transform="rotate(-20 50,50)"/>';
+                $('#WriteCode').val(Text + Add);
+            });
+            
+            
+            
+            $('#AddTamGiac').click(function()
+            {
+                var Text = $('#WriteCode').val();
+                var Add = '<path fill="red" stroke="none" stroke-width="1" d="M10,90 l45,-90 l45,90z"/>';
+                $('#WriteCode').val(Text + Add);
+            });
+            
+            
+                
+            $('#AddNewPath').click(function()
+            {
+                var Text = $('#WriteCode').val();
+                var Add = '<path fill="red" stroke="black" stroke-width="2" d="M';
+                $('#WriteCode').val(Text + Add);
+            });
+            
+            
+            $('#AddNewA').click(function()
+            {
+                var Text = $('#WriteCode').val();
+                var Add = ' A45,45 0,0,1 12,7';
+                $('#WriteCode').val(Text + Add);
+            });
+            
+            
+            $('#AddNewS').click(function()
+            {
+                var Text = $('#WriteCode').val();
+                var Add = ' S20,30 12,7';
+                $('#WriteCode').val(Text + Add);
+            });
+            
+            
+            $('#AddNewQ').click(function()
+            {
+                var Text = $('#WriteCode').val();
+                var Add = ' Q 25,25 40,50';
+                $('#WriteCode').val(Text + Add);
+            });
+            
+            
+            $('#AddCuver').click(function()
+            {
+                var Text = $('#WriteCode').val();
+                var Add = ' c3 -90, 10 -90,90 0';
+                $('#WriteCode').val(Text + Add);
+            });
+            
+            
+        </script>
+</body>
